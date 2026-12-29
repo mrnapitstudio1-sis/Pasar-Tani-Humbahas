@@ -1,0 +1,9 @@
+{
+  "name": "Pasar Tani Humbahas",
+  "short_name": "Pasar Tani",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0F4C25"
+}
