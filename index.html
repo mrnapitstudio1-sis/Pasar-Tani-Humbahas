@@ -615,7 +615,7 @@
       </ol>
       <div class="input-group">
         <label for="inputTempUrl">Uji cepat sekarang (tersimpan di browser ini saja):</label>
-        <input type="url" id="inputTempUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+        <input type="url" id="inputTempUrl" placeholder="https://script.google.com/macros/s/AKfycbxtOdVA1hjITvGA_ym96P6HEhjM8s9oAtK0i7MPjUdy0Q2uYwft4xBZClsgg7pXlTl1/exec" autocomplete="off" spellcheck="false">
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="btnSaveTempUrl">Buka Aplikasi</button>
@@ -694,7 +694,7 @@
     // =========================================================================
     const CONFIG = {
       APP_NAME: 'Pasar Tani Humbahas',
-      GAS_WEBAPP_URL: 'https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOY_ANDA/exec',
+      GAS_WEBAPP_URL: 'https://script.google.com/macros/s/AKfycbxtOdVA1hjITvGA_ym96P6HEhjM8s9oAtK0i7MPjUdy0Q2uYwft4xBZClsgg7pXlTl1/exec',
       SHOW_FLOATING_TOOLS: true,     // Set false untuk menyembunyikan tombol mini melayang
       ENABLE_SERVICE_WORKER: true,   // Aktif otomatis hanya jika sw.js ikut di-upload
       SLOW_WARNING_MS: 9000,         // Tampilkan tombol bantuan jika loading > 9 detik
@@ -1067,7 +1067,7 @@
     el.btnSaveTempUrl.addEventListener('click', () => {
       const val = (el.inputTempUrl.value || '').trim();
       if (!isValidGasUrl(val)) {
-        showToast('Masukkan URL Google Apps Script yang valid (berakhiran /exec).', 3800);
+        showToast('https://script.google.com/macros/s/AKfycbxtOdVA1hjITvGA_ym96P6HEhjM8s9oAtK0i7MPjUdy0Q2uYwft4xBZClsgg7pXlTl1/exec).', 3800);
         return;
       }
       safeSet(STORAGE_KEY_URL, val);
