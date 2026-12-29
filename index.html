@@ -3,33 +3,1106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Identitas Aplikasi -->
+  <title>Pasar Tani Humbahas</title>
+  <meta name="description" content="Papan Harga Komoditas, Lapak Panen Petani, dan Direktori Toke Kabupaten Humbang Hasundutan.">
+  <meta name="theme-color" content="#0F4C25">
+  <meta name="color-scheme" content="light">
+
+  <!-- Mode Aplikasi Web / Fullscreen (Android & iOS) -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#0F4C25">
-  <link rel="manifest" href="manifest.json">
-  <title>Pasar Tani Humbahas</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pasar Tani">
+  <meta name="application-name" content="Pasar Tani Humbahas">
+  <meta name="format-detection" content="telephone=yes">
+
+  <!-- Open Graph (Pratinjau Saat Dibagikan ke WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pasar Tani Humbahas">
+  <meta property="og:description" content="Info Harga Komoditas Pertanian, Lapak Panen & Direktori Toke Kabupaten Humbang Hasundutan.">
+  <meta property="og:locale" content="id_ID">
+
+  <!-- Ikon & Manifest PWA (Ikon inline agar tidak 404 walau upload index.html saja) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230F4C25%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22196%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%2214%22%20opacity%3D%220.9%22/%3E%3Cpath%20d%3D%22M256%20120c78%2046%20120%20112%20120%20176%200%2060-48%2096-120%2096s-120-36-120-96c0-64%2042-130%20120-176z%22%20fill%3D%22%2322c55e%22%20opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M256%20384V198%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M256%20266c0-60%2044-106%20106-112-6%2064-48%20112-106%20112z%22%20fill%3D%22%23D4AF37%22/%3E%3Cpath%20d%3D%22M256%20312c0-54-40-96-96-102%206%2058%2042%20102%2096%20102z%22%20fill%3D%22%2386efac%22/%3E%3Cpath%20d%3D%22M180%20390h152%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.92%22/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230F4C25%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22196%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%2214%22%20opacity%3D%220.9%22/%3E%3Cpath%20d%3D%22M256%20120c78%2046%20120%20112%20120%20176%200%2060-48%2096-120%2096s-120-36-120-96c0-64%2042-130%20120-176z%22%20fill%3D%22%2322c55e%22%20opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M256%20384V198%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M256%20266c0-60%2044-106%20106-112-6%2064-48%20112-106%20112z%22%20fill%3D%22%23D4AF37%22/%3E%3Cpath%20d%3D%22M256%20312c0-54-40-96-96-102%206%2058%2042%20102%2096%20102z%22%20fill%3D%22%2386efac%22/%3E%3Cpath%20d%3D%22M180%20390h152%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.92%22/%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Font Google (fallback sistem jika offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --green-dark: #0F4C25;
+      --green-mid: #166534;
+      --green-soft: #22c55e;
+      --gold: #D4AF37;
+      --gold-light: #facc15;
+      --surface: #f4f7f5;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --danger: #b91c1c;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
+      height: 100%;
       height: 100dvh;
       overflow: hidden;
-      background-color: #f4f7f5;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--green-dark);
+      color: var(--text-main);
+      overscroll-behavior: none;
     }
-    iframe {
+
+    /* Shell penuh layar dengan warna safe-area menyatu ke header & konten */
+    #appShell {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      background: linear-gradient(
+        to bottom,
+        var(--green-dark) 0%,
+        var(--green-dark) 50%,
+        var(--surface) 50%,
+        var(--surface) 100%
+      );
+      display: flex;
+      flex-direction: column;
+    }
+
+    html:fullscreen #appShell,
+    html:-webkit-full-screen #appShell,
+    body:fullscreen #appShell,
+    body:-webkit-full-screen #appShell {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Iframe Google Apps Script */
+    #appFrame {
       display: block;
       width: 100%;
       height: 100%;
+      flex: 1 1 auto;
       border: 0;
+      margin: 0;
+      background-color: var(--surface);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    #appFrame.is-ready {
+      opacity: 1;
+    }
+
+    /* ==================== SPLASH / LOADING SCREEN ==================== */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: radial-gradient(circle at top, #176934 0%, #0F4C25 58%, #093218 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(1.5rem + var(--safe-top)) 1.5rem calc(1.5rem + var(--safe-bottom));
+      text-align: center;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #splashScreen.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .splash-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 28px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      border-top-color: var(--gold);
+      animation: spin 1.2s linear infinite;
+    }
+
+    .splash-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      display: block;
+    }
+
+    .splash-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .splash-sub {
+      margin: 0.35rem 0 0;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 280px;
+      line-height: 1.45;
+    }
+
+    .splash-status {
+      margin-top: 1.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fde68a;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .splash-dots span {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      animation: bounceDot 1.2s infinite ease-in-out both;
+    }
+    .splash-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .splash-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+    #splashSlowActions {
+      margin-top: 1.25rem;
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    #splashSlowActions.is-visible {
+      display: flex;
+    }
+
+    .splash-credit {
+      position: absolute;
+      bottom: calc(1rem + var(--safe-bottom));
+      left: 0;
+      right: 0;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.02em;
+    }
+
+    /* ==================== STATE OVERLAY (SETUP / OFFLINE / ERROR) ==================== */
+    .state-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9100;
+      background: var(--surface);
+      padding: calc(1.25rem + var(--safe-top)) 1rem calc(1.25rem + var(--safe-bottom));
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .state-overlay.is-visible {
+      display: flex;
+    }
+
+    .state-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 32px rgba(15, 76, 37, 0.08);
+    }
+
+    .state-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      margin-bottom: 0.85rem;
+    }
+
+    .state-badge.is-offline {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .state-card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.3;
+    }
+
+    .state-card p {
+      margin: 0 0 0.85rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .setup-steps {
+      margin: 0 0 1rem;
+      padding: 0.85rem 1rem 0.85rem 1.8rem;
+      background: #f8faf9;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .setup-steps code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      background: #e5e7eb;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+
+    .input-group {
+      margin-bottom: 0.75rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--green-dark);
+      box-shadow: 0 0 0 3px rgba(15, 76, 37, 0.12);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--green-dark);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--green-mid);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--green-dark);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-light {
+      background: #f3f4f6;
+      color: var(--text-main);
+      border: 1px solid #e5e7eb;
+    }
+
+    /* ==================== KONTROL MELAYANG MINI (DRAGGABLE) ==================== */
+    #quickTools {
+      position: fixed;
+      right: calc(10px + var(--safe-right));
+      bottom: calc(92px + var(--safe-bottom));
+      z-index: 8000;
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+      touch-action: none;
+    }
+
+    #quickTools.is-visible {
+      display: flex;
+    }
+
+    .quick-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+      background: rgba(15, 76, 37, 0.96);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 0.45rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      min-width: 170px;
+    }
+
+    #quickTools.is-open .quick-menu {
+      display: flex;
+    }
+
+    .quick-menu-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.55rem 0.65rem;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-align: left;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .quick-menu-btn:hover,
+    .quick-menu-btn:active {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .quick-menu-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: var(--gold);
+    }
+
+    #btnQuickToggle {
+      appearance: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(212, 175, 55, 0.75);
+      background: rgba(15, 76, 37, 0.86);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.78;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    #btnQuickToggle:hover,
+    #quickTools.is-open #btnQuickToggle {
+      opacity: 1;
+    }
+
+    #btnQuickToggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: #ffffff;
+    }
+
+    /* ==================== BANNER INSTALL PWA ==================== */
+    #installBanner {
+      position: fixed;
+      left: calc(12px + var(--safe-left));
+      right: calc(12px + var(--safe-right));
+      bottom: calc(12px + var(--safe-bottom));
+      z-index: 8500;
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--green-dark);
+      color: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    #installBanner.is-visible {
+      display: flex;
+    }
+
+    .install-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .install-text strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .install-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* ==================== TOAST NOTIFIKASI ==================== */
+    #toastBox {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 9500;
+      max-width: calc(100vw - 24px);
+      background: #111827;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.4;
+      padding: 0.6rem 0.95rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #toastBox.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
     }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbxtOdVA1hjITvGA_ym96P6HEhjM8s9oAtK0i7MPjUdy0Q2uYwft4xBZClsgg7pXlTl1/exec"
-    allow="fullscreen; geolocation; camera; clipboard-write"
-    allowfullscreen>
-  </iframe>
+  <!-- Shell Utama (Fullscreen) -->
+  <div id="appShell">
+    <iframe
+      id="appFrame"
+      title="Pasar Tani Humbahas"
+      allow="fullscreen; geolocation; camera; microphone; clipboard-read; clipboard-write"
+      allowfullscreen
+      webkitallowfullscreen
+      mozallowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      loading="eager">
+    </iframe>
+  </div>
+
+  <!-- Splash / Layar Pemuatan -->
+  <div id="splashScreen" role="status" aria-live="polite">
+    <div class="splash-logo-wrap">
+      <div class="splash-ring"></div>
+      <img class="splash-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230F4C25%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22196%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%2214%22%20opacity%3D%220.9%22/%3E%3Cpath%20d%3D%22M256%20120c78%2046%20120%20112%20120%20176%200%2060-48%2096-120%2096s-120-36-120-96c0-64%2042-130%20120-176z%22%20fill%3D%22%2322c55e%22%20opacity%3D%220.22%22/%3E%3Cpath%20d%3D%22M256%20384V198%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M256%20266c0-60%2044-106%20106-112-6%2064-48%20112-106%20112z%22%20fill%3D%22%23D4AF37%22/%3E%3Cpath%20d%3D%22M256%20312c0-54-40-96-96-102%206%2058%2042%20102%2096%20102z%22%20fill%3D%22%2386efac%22/%3E%3Cpath%20d%3D%22M180%20390h152%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.92%22/%3E%3C/svg%3E" alt="Logo Pasar Tani Humbahas">
+    </div>
+    <h1 class="splash-title">Pasar Tani Humbahas</h1>
+    <p class="splash-sub">Papan Harga Komoditas, Lapak Panen &amp; Direktori Toke Kabupaten Humbang Hasundutan</p>
+    <div class="splash-status">
+      <span id="splashStatusText">Memuat aplikasi</span>
+      <span class="splash-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    </div>
+    <div id="splashSlowActions">
+      <button type="button" class="btn btn-gold" id="btnSplashReload">Muat Ulang</button>
+      <a class="btn btn-ghost" id="btnSplashOpenDirect" href="#" target="_blank" rel="noopener">Buka Langsung</a>
+    </div>
+    <div class="splash-credit">Kabupaten Humbang Hasundutan &bull; Mr. Napit Studio</div>
+  </div>
+
+  <!-- Overlay Konfigurasi (Jika URL /exec belum diisi) -->
+  <div id="setupOverlay" class="state-overlay" role="dialog" aria-modal="true" aria-labelledby="setupHeading">
+    <div class="state-card">
+      <div class="state-badge">Konfigurasi Awal</div>
+      <h2 id="setupHeading">URL Google Apps Script Belum Diisi</h2>
+      <p>Agar aplikasi <strong>Pasar Tani Humbahas</strong> tampil penuh di GitHub Pages, pasang URL deployment Web App (<code>/exec</code>) Anda di dalam file <code>index.html</code>:</p>
+      <ol class="setup-steps">
+        <li>Di Apps Script, pastikan <code>doGet()</code> memakai <code>.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)</code> lalu deploy ulang sebagai <strong>New version</strong>.</li>
+        <li>Salin URL Web App yang berakhiran <code>/exec</code>.</li>
+        <li>Edit file <code>index.html</code> di GitHub lalu ganti nilai <code>GAS_WEBAPP_URL</code> pada bagian atas <code>&lt;script&gt;</code>.</li>
+      </ol>
+      <div class="input-group">
+        <label for="inputTempUrl">Uji cepat sekarang (tersimpan di browser ini saja):</label>
+        <input type="url" id="inputTempUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btnSaveTempUrl">Buka Aplikasi</button>
+        <button type="button" class="btn btn-light" id="btnResetTempUrl" style="display:none;">Hapus URL Uji</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay Offline -->
+  <div id="offlineOverlay" class="state-overlay" role="alertdialog" aria-modal="true" aria-labelledby="offlineHeading">
+    <div class="state-card">
+      <div class="state-badge is-offline">Tidak Ada Koneksi</div>
+      <h2 id="offlineHeading">Perangkat Sedang Offline</h2>
+      <p>Periksa jaringan seluler atau Wi-Fi Anda, lalu tekan tombol coba lagi untuk memuat data harga dan lapak terbaru dari Pasar Tani Humbahas.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btnRetryOnline">Coba Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Melayang Mini (Bisa digeser agar tidak menutupi tombol aplikasi) -->
+  <div id="quickTools" aria-label="Kontrol Cepat Aplikasi">
+    <div class="quick-menu" id="quickMenu">
+      <button type="button" class="quick-menu-btn" id="btnFsToggle">
+        <svg id="fsIcon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+        <span id="fsLabel">Layar Penuh</span>
+      </button>
+      <button type="button" class="quick-menu-btn" id="btnReloadApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <path d="M21 3v6h-6"/>
+        </svg>
+        <span>Muat Ulang</span>
+      </button>
+      <button type="button" class="quick-menu-btn" id="btnMenuInstall" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+          <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <span>Pasang di Layar Utama</span>
+      </button>
+      <a class="quick-menu-btn" id="btnOpenNewTab" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6"/>
+          <path d="M10 14 21 3"/>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        </svg>
+        <span>Buka di Tab Baru</span>
+      </a>
+    </div>
+    <button type="button" id="btnQuickToggle" title="Menu Layar Penuh & Muat Ulang" aria-label="Buka menu cepat" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Banner Install PWA (Muncul otomatis di Chrome Android jika mendukung) -->
+  <div id="installBanner" role="region" aria-label="Pasang Aplikasi">
+    <div class="install-text">
+      <strong>Pasang Pasar Tani Humbahas</strong>
+      <span>Buka lebih cepat tanpa address bar browser</span>
+    </div>
+    <button type="button" class="btn btn-gold" id="btnInstallAccept" style="padding:0.45rem 0.8rem;font-size:0.76rem;">Pasang</button>
+    <button type="button" class="btn btn-ghost" id="btnInstallDismiss" aria-label="Tutup" style="padding:0.45rem 0.6rem;font-size:0.76rem;">&times;</button>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI UTAMA — GANTI URL /exec DENGAN URL DEPLOYMENT APPS SCRIPT ANDA
+    // =========================================================================
+    const CONFIG = {
+      APP_NAME: 'Pasar Tani Humbahas',
+      GAS_WEBAPP_URL: 'https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOY_ANDA/exec',
+      SHOW_FLOATING_TOOLS: true,     // Set false untuk menyembunyikan tombol mini melayang
+      ENABLE_SERVICE_WORKER: true,   // Aktif otomatis hanya jika sw.js ikut di-upload
+      SLOW_WARNING_MS: 9000,         // Tampilkan tombol bantuan jika loading > 9 detik
+      AUTO_HIDE_SPLASH_MS: 18000     // Jangan mengunci layar jika event load tertahan browser
+    };
+
+    const STORAGE_KEY_URL = 'pth_temp_gas_url';
+    const STORAGE_KEY_INSTALL_DISMISS = 'pth_install_dismissed_at';
+    const STORAGE_KEY_FAB_POS = 'pth_fab_position';
+    const GAS_URL_REGEX = /^https:\/\/script\.google\.com\/(?:a\/[^/]+\/)?macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/i;
+
+    const el = {
+      frame: document.getElementById('appFrame'),
+      splash: document.getElementById('splashScreen'),
+      splashStatus: document.getElementById('splashStatusText'),
+      splashSlow: document.getElementById('splashSlowActions'),
+      btnSplashReload: document.getElementById('btnSplashReload'),
+      btnSplashOpenDirect: document.getElementById('btnSplashOpenDirect'),
+      setupOverlay: document.getElementById('setupOverlay'),
+      inputTempUrl: document.getElementById('inputTempUrl'),
+      btnSaveTempUrl: document.getElementById('btnSaveTempUrl'),
+      btnResetTempUrl: document.getElementById('btnResetTempUrl'),
+      offlineOverlay: document.getElementById('offlineOverlay'),
+      btnRetryOnline: document.getElementById('btnRetryOnline'),
+      quickTools: document.getElementById('quickTools'),
+      btnQuickToggle: document.getElementById('btnQuickToggle'),
+      btnFsToggle: document.getElementById('btnFsToggle'),
+      fsIcon: document.getElementById('fsIcon'),
+      fsLabel: document.getElementById('fsLabel'),
+      btnReloadApp: document.getElementById('btnReloadApp'),
+      btnMenuInstall: document.getElementById('btnMenuInstall'),
+      btnOpenNewTab: document.getElementById('btnOpenNewTab'),
+      installBanner: document.getElementById('installBanner'),
+      btnInstallAccept: document.getElementById('btnInstallAccept'),
+      btnInstallDismiss: document.getElementById('btnInstallDismiss'),
+      toast: document.getElementById('toastBox')
+    };
+
+    let activeUrl = '';
+    let slowTimer = null;
+    let maxTimer = null;
+    let toastTimer = null;
+    let deferredInstallPrompt = null;
+    let isLoadedOnce = false;
+
+    // ==================== HELPER AMAN STORAGE ====================
+    function safeGet(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (e) {}
+    }
+    function safeRemove(key) {
+      try { window.localStorage.removeItem(key); } catch (e) {}
+    }
+
+    // ==================== TOAST ====================
+    function showToast(message, durationMs = 3000) {
+      el.toast.textContent = message;
+      el.toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove('is-visible'), durationMs);
+    }
+
+    // ==================== VALIDASI & RESOLUSI URL GAS ====================
+    function isValidGasUrl(url) {
+      return typeof url === 'string' &&
+        !url.includes('GANTI_DENGAN_ID_DEPLOY_ANDA') &&
+        GAS_URL_REGEX.test(url.trim());
+    }
+
+    function resolveTargetUrl() {
+      if (isValidGasUrl(CONFIG.GAS_WEBAPP_URL)) {
+        return CONFIG.GAS_WEBAPP_URL.trim();
+      }
+      const saved = safeGet(STORAGE_KEY_URL);
+      if (isValidGasUrl(saved)) {
+        return saved.trim();
+      }
+      return '';
+    }
+
+    // ==================== FULLSCREEN & MODE STANDALONE ====================
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+    }
+
+    function getFullscreenElement() {
+      return document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.msFullscreenElement ||
+        null;
+    }
+
+    function isIOS() {
+      return /iphone|ipad|ipod/i.test(window.navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function syncFullscreenUI() {
+      const isFs = !!getFullscreenElement();
+      el.fsLabel.textContent = isFs ? 'Keluar Layar Penuh' : 'Layar Penuh';
+      el.fsIcon.innerHTML = isFs
+        ? '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>'
+        : '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>';
+    }
+
+    function toggleFullscreen() {
+      closeQuickMenu();
+      const docEl = document.documentElement;
+      try {
+        if (!getFullscreenElement()) {
+          const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+          if (!req) {
+            if (isIOS()) {
+              showToast('Di iPhone/iPad: tekan Bagikan lalu pilih "Tambah ke Layar Utama" untuk fullscreen.', 4200);
+            } else {
+              showToast('Browser membatasi fullscreen otomatis. Tambahkan ke Layar Utama atau tekan F11.', 3800);
+            }
+            return;
+          }
+          const res = req.call(docEl, { navigationUI: 'hide' });
+          if (res && typeof res.catch === 'function') {
+            res.catch(() => {
+              showToast('Fullscreen ditolak browser. Gunakan menu "Pasang di Layar Utama".', 3500);
+            });
+          }
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+          if (exit) exit.call(document);
+        }
+      } catch (err) {
+        showToast('Mode layar penuh tidak didukung di perangkat ini.', 3200);
+      }
+    }
+
+    // ==================== LOADER IFRAME ====================
+    function clearTimers() {
+      clearTimeout(slowTimer);
+      clearTimeout(maxTimer);
+    }
+
+    function hideSplash() {
+      clearTimers();
+      el.frame.classList.add('is-ready');
+      el.splash.classList.add('is-hidden');
+    }
+
+    function loadApp(forceReload = false) {
+      activeUrl = resolveTargetUrl();
+      if (!activeUrl) {
+        hideSplash();
+        el.setupOverlay.classList.add('is-visible');
+        el.btnResetTempUrl.style.display = safeGet(STORAGE_KEY_URL) ? 'inline-flex' : 'none';
+        return;
+      }
+
+      el.setupOverlay.classList.remove('is-visible');
+      el.btnSplashOpenDirect.href = activeUrl;
+      el.btnOpenNewTab.href = activeUrl;
+
+      if (!navigator.onLine) {
+        el.offlineOverlay.classList.add('is-visible');
+        hideSplash();
+        return;
+      }
+
+      el.offlineOverlay.classList.remove('is-visible');
+      el.splash.classList.remove('is-hidden');
+      el.splashSlow.classList.remove('is-visible');
+      el.splashStatus.textContent = forceReload ? 'Memuat ulang data' : 'Memuat aplikasi';
+      el.frame.classList.remove('is-ready');
+
+      clearTimers();
+      slowTimer = setTimeout(() => {
+        el.splashStatus.textContent = 'Koneksi agak lambat, tetap memuat';
+        el.splashSlow.classList.add('is-visible');
+      }, CONFIG.SLOW_WARNING_MS);
+
+      maxTimer = setTimeout(() => {
+        hideSplash();
+      }, CONFIG.AUTO_HIDE_SPLASH_MS);
+
+      // Tambahkan penanda reload ringan jika pengguna menekan Muat Ulang
+      let targetSrc = activeUrl;
+      if (forceReload) {
+        const sep = targetSrc.includes('?') ? '&' : '?';
+        targetSrc = targetSrc + sep + '_r=' + Date.now();
+      }
+      el.frame.src = targetSrc;
+    }
+
+    el.frame.addEventListener('load', () => {
+      if (el.frame.src && el.frame.src !== 'about:blank') {
+        isLoadedOnce = true;
+        setTimeout(hideSplash, 250);
+      }
+    });
+
+    el.frame.addEventListener('error', () => {
+      clearTimers();
+      el.splashStatus.textContent = 'Gagal memuat aplikasi';
+      el.splashSlow.classList.add('is-visible');
+    });
+
+    // ==================== KONTROL CEPAT (MENU & DRAG) ====================
+    function closeQuickMenu() {
+      el.quickTools.classList.remove('is-open');
+      el.btnQuickToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function restoreFabPosition() {
+      const raw = safeGet(STORAGE_KEY_FAB_POS);
+      if (!raw) return;
+      try {
+        const pos = JSON.parse(raw);
+        if (typeof pos.left === 'number' && typeof pos.top === 'number') {
+          const maxL = Math.max(8, window.innerWidth - 52);
+          const maxT = Math.max(8, window.innerHeight - 52);
+          el.quickTools.style.left = Math.min(Math.max(8, pos.left), maxL) + 'px';
+          el.quickTools.style.top = Math.min(Math.max(8, pos.top), maxT) + 'px';
+          el.quickTools.style.right = 'auto';
+          el.quickTools.style.bottom = 'auto';
+        }
+      } catch (e) {}
+    }
+
+    function setupQuickToolsDrag() {
+      let isDragging = false;
+      let moved = false;
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      el.btnQuickToggle.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        moved = false;
+        const rect = el.quickTools.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        el.btnQuickToggle.setPointerCapture(e.pointerId);
+      });
+
+      el.btnQuickToggle.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+          moved = true;
+          const maxL = Math.max(8, window.innerWidth - el.quickTools.offsetWidth - 8);
+          const maxT = Math.max(8, window.innerHeight - el.quickTools.offsetHeight - 8);
+          const newL = Math.min(Math.max(8, origLeft + dx), maxL);
+          const newT = Math.min(Math.max(8, origTop + dy), maxT);
+          el.quickTools.style.left = newL + 'px';
+          el.quickTools.style.top = newT + 'px';
+          el.quickTools.style.right = 'auto';
+          el.quickTools.style.bottom = 'auto';
+          // Sesuaikan perataan menu saat berada di sisi kiri layar
+          el.quickTools.style.alignItems = newL < window.innerWidth / 2 ? 'flex-start' : 'flex-end';
+        }
+      });
+
+      el.btnQuickToggle.addEventListener('pointerup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        try { el.btnQuickToggle.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (moved) {
+          const rect = el.quickTools.getBoundingClientRect();
+          safeSet(STORAGE_KEY_FAB_POS, JSON.stringify({ left: rect.left, top: rect.top }));
+        } else {
+          const willOpen = !el.quickTools.classList.contains('is-open');
+          el.quickTools.classList.toggle('is-open', willOpen);
+          el.btnQuickToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!el.quickTools.contains(e.target)) closeQuickMenu();
+      });
+    }
+
+    // ==================== INSTALL PWA PROMPT ====================
+    function triggerInstall() {
+      closeQuickMenu();
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choice) => {
+          if (choice.outcome === 'accepted') {
+            showToast('Pasar Tani Humbahas sedang dipasang ke layar utama...');
+          }
+          deferredInstallPrompt = null;
+          el.installBanner.classList.remove('is-visible');
+          el.btnMenuInstall.style.display = 'none';
+        });
+      } else if (isIOS() && !isStandaloneMode()) {
+        showToast('Tekan tombol Bagikan (Share) di Safari, lalu pilih "Tambah ke Layar Utama".', 4500);
+      } else {
+        showToast('Gunakan menu browser (⋮) lalu pilih "Tambahkan ke layar utama".', 4000);
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      el.btnMenuInstall.style.display = 'flex';
+
+      const dismissedAt = parseInt(safeGet(STORAGE_KEY_INSTALL_DISMISS) || '0', 10);
+      const sevenDays = 7 * 24 * 60 * 60 * 1000;
+      if (!isStandaloneMode() && (!dismissedAt || Date.now() - dismissedAt > sevenDays)) {
+        setTimeout(() => el.installBanner.classList.add('is-visible'), 2500);
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      el.installBanner.classList.remove('is-visible');
+      el.btnMenuInstall.style.display = 'none';
+      showToast('Aplikasi berhasil dipasang! Buka dari layar utama untuk mode fullscreen.');
+    });
+
+    // ==================== STATUS JARINGAN ====================
+    window.addEventListener('offline', () => {
+      el.offlineOverlay.classList.add('is-visible');
+      showToast('Koneksi internet terputus.', 3500);
+    });
+
+    window.addEventListener('online', () => {
+      el.offlineOverlay.classList.remove('is-visible');
+      if (!isLoadedOnce && activeUrl) {
+        loadApp(false);
+      } else {
+        showToast('Koneksi kembali online.', 2500);
+      }
+    });
+
+    // ==================== REGISTER SERVICE WORKER (OPSIONAL) ====================
+    function registerOptionalSW() {
+      if (!CONFIG.ENABLE_SERVICE_WORKER) return;
+      if (!('serviceWorker' in navigator)) return;
+      const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (!isSecure) return;
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Aman diabaikan bila sw.js belum di-upload ke repository GitHub
+      });
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    el.btnSplashReload.addEventListener('click', () => loadApp(true));
+    el.btnReloadApp.addEventListener('click', () => {
+      closeQuickMenu();
+      loadApp(true);
+    });
+    el.btnFsToggle.addEventListener('click', toggleFullscreen);
+    el.btnMenuInstall.addEventListener('click', triggerInstall);
+    el.btnInstallAccept.addEventListener('click', triggerInstall);
+    el.btnInstallDismiss.addEventListener('click', () => {
+      el.installBanner.classList.remove('is-visible');
+      safeSet(STORAGE_KEY_INSTALL_DISMISS, String(Date.now()));
+    });
+    el.btnRetryOnline.addEventListener('click', () => {
+      if (navigator.onLine) {
+        el.offlineOverlay.classList.remove('is-visible');
+        loadApp(true);
+      } else {
+        showToast('Perangkat masih offline. Periksa data/Wi-Fi Anda.');
+      }
+    });
+
+    el.btnSaveTempUrl.addEventListener('click', () => {
+      const val = (el.inputTempUrl.value || '').trim();
+      if (!isValidGasUrl(val)) {
+        showToast('Masukkan URL Google Apps Script yang valid (berakhiran /exec).', 3800);
+        return;
+      }
+      safeSet(STORAGE_KEY_URL, val);
+      loadApp(false);
+    });
+
+    el.btnResetTempUrl.addEventListener('click', () => {
+      safeRemove(STORAGE_KEY_URL);
+      el.inputTempUrl.value = '';
+      el.btnResetTempUrl.style.display = 'none';
+      showToast('URL uji sementara dihapus.');
+    });
+
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+
+    // ==================== INISIALISASI ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      if (CONFIG.SHOW_FLOATING_TOOLS) {
+        el.quickTools.classList.add('is-visible');
+        restoreFabPosition();
+        setupQuickToolsDrag();
+      }
+      // Tampilkan opsi petunjuk Install khusus iOS Safari jika belum standalone
+      if (isIOS() && !isStandaloneMode()) {
+        el.btnMenuInstall.style.display = 'flex';
+      }
+      // Jika sudah berjalan dari Layar Utama (fullscreen/standalone), sembunyikan tombol Layar Penuh redundan
+      if (isStandaloneMode()) {
+        el.btnFsToggle.style.display = 'none';
+      }
+      syncFullscreenUI();
+      registerOptionalSW();
+      loadApp(false);
+    });
+  </script>
 </body>
 </html>
