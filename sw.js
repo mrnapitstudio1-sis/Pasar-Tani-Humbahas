@@ -1,6 +1,6 @@
 // Service Worker ringan untuk Pasar Tani Humbahas (GitHub Pages PWA)
-const CACHE_NAME = 'pasar-tani-humbahas-v1';
-const APP_SHELL = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'pasar-tani-humbahas-v2';
+const APP_SHELL = ['./', './index.html', './tentang.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
